@@ -30,12 +30,13 @@ export default function SignupPage() {
     }
 
     const { createClient } = await import("@/lib/supabase/client");
+    const { getURL } = await import("@/lib/utils");
     const supabase = createClient();
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        emailRedirectTo: `${getURL()}auth/callback`,
       },
     });
 
